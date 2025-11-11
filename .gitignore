@@ -1,0 +1,9 @@
+# Local Netlify folder
+.netlify
+.env
+/node_modules
+/orieo-frontend/node_modules
+/orieo-backend/node_modules
+/orieo-frontend/dist
+/orieo-frontend/.vite
+/orieo-frontend/coverage

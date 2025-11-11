@@ -1,0 +1,29 @@
+# Cấu hình build cho Netlify
+
+[build]
+  # Lệnh: 1. Cài thư viện backend -> 2. Vào frontend -> 3. Cài thư viện frontend -> 4. Build frontend
+  command = "npm install && cd orieo-frontend && npm install && npm run build"
+  
+  # Nơi chứa các file đã build của frontend
+  publish = "orieo-frontend/dist/"
+  
+  # Nơi chứa các serverless functions
+  functions = "orieo-backend/functions/"
+
+[dev]
+  # Lệnh để khởi động server dev của frontend
+  command = "npm run dev --prefix orieo-frontend" 
+  
+  # Port mặc định của Vite. Netlify sẽ lắng nghe port này.
+  targetPort = 5173
+
+
+[functions]
+  # Yêu cầu Netlify đóng gói các thư viện backend
+  node_bundler = "nft"
+
+# Quy tắc chuyển hướng cho API
+[[redirects]]
+  from = "/api/*"
+  to = "/.orieo-backend/functions/:splat"
+  status = 200
